@@ -1,7 +1,7 @@
 /* ==========================================================================
    FXWINNERS v3.1 Pro Chart Terminal — Unified Lightweight Charts Engine
    - Same proven candle implementation & data providers as Live Chart:
-     Deriv public data + Binance BTCUSDT + offline CSV.
+     Offline simulated preview data + user-imported CSV. No live provider is connected.
    - Twelve Data completely REMOVED.
    - Pine Script v6 completely REMOVED.
    - Unified Drawing Tools (js/tv-tools.js) synced over Lightweight Charts
@@ -447,7 +447,7 @@
       p.bars = old && d.length && old[old.length - 1].t >= d[0].t ? mergeBars(old, d) : d;
       if (cfg.sym !== 'CSV' && p.bars.length) idb('put', key, p.bars);
       setPaneBanner(p, '', '');
-      say(`${cfg.sym} ${TF[cfg.tf][0]} · ${provider(cfg.sym).toUpperCase()} offline`);
+      say(cfg.sym === 'CSV' ? `${cfg.sym} ${TF[cfg.tf][0]} · IMPORTED CSV` : `${cfg.sym} ${TF[cfg.tf][0]} · SIMULATED DATA — OFFLINE, NOT LIVE`);
     } catch (e) {
       if (id !== p.run) return;
       setPaneBanner(p, e.message + (p.bars.length ? ' (showing cached candles)' : ''), 'warn');
