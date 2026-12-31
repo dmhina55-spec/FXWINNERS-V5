@@ -17,3 +17,10 @@ The global `fxw_theme` preference is shared across pages. Dark and Light appeara
 
 ## Deployment
 The site is a static website. Configure GitHub Pages to publish from the repository's `main` branch (root) when ready.
+
+
+## V4.5 data-feed preservation reference
+
+V5 is an incremental continuation of V4.5, not a replacement project. Keep original data-provider designs and chart integrations documented and independently versioned when adding unfinished modules. Do not silently substitute simulated data for a real provider or label simulated candles as live.
+
+The V4.5 Deriv implementation is documented separately in [docs/V4_5_DERIV_FEED_REFERENCE.md](docs/V4_5_DERIV_FEED_REFERENCE.md). V5 currently remains an offline/replay build: this documentation does not restore, connect, or activate an external market-data service.
