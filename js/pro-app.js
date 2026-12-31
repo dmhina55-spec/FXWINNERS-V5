@@ -917,10 +917,11 @@
       pushUndo(dk(p));
       (S.draw[dk(p)] = S.draw[dk(p)] || []).push(p.temp);
       sel = { p, d: p.temp };
+      const completed = p.temp;
       p.temp = null;
       save();
-      if (p.temp === null && sel && sel.p === p && (sel.d.k === 'long_pos' || sel.d.k === 'short_pos')) {
-        say((sel.d.k === 'long_pos' ? 'Long' : 'Short') + ' position placed — drag the right-edge grip to resize');
+      if (completed.k === 'long_pos' || completed.k === 'short_pos') {
+        say((completed.k === 'long_pos' ? 'Long' : 'Short') + ' position placed — drag the right-edge grip to resize');
       }
       if (!S.stayDraw) tool = 'cursor';
       updateCanvasInteractivity();
@@ -928,8 +929,16 @@
       renderFavBar();
       renderAllOverlays();
     };
+    const cancelDrawing = () => {
+      if (!drawing) return;
+      drawing = false;
+      p.posStage = 0;
+      p.temp = null;
+      renderOverlay(p);
+      say('Drawing cancelled');
+    };
     p.cv.addEventListener('pointerup', finish);
-    p.cv.addEventListener('pointercancel', finish);
+    p.cv.addEventListener('pointercancel', cancelDrawing);
   }
 
   function bindEdit(p) {
@@ -964,12 +973,28 @@
       drag.moved = true;
       renderOverlay(p);
     };
+    const cleanupDrag = () => {
+      drag = null;
+      lockChart(false);
+      removeEventListener('pointermove', move);
+      removeEventListener('pointerup', up);
+      removeEventListener('pointercancel', cancel);
+    };
     const up = () => {
       if (!drag) return;
       if (drag.moved) save(); else undoStack.pop();
-      drag = null; lockChart(false);
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      cleanupDrag();
       if (sel && sel.p === p) ensureDrawingHistory(p);
+    };
+    const cancel = () => {
+      if (!drag) return;
+      const original = drag.orig;
+      Object.keys(sel.d).forEach((key) => { if (!(key in original)) delete sel.d[key]; });
+      Object.assign(sel.d, JSON.parse(JSON.stringify(original)));
+      undoStack.pop();
+      cleanupDrag();
+      renderOverlay(p);
+      say('Drawing edit cancelled');
     };
     p.el.addEventListener('pointerdown', (e) => {
       if (picking || (tool !== 'cursor' && tool !== 'dot') || S.hideDraw) return;
@@ -1006,7 +1031,7 @@
       pushUndo(dk(p));
       drag = { q, end, orig: JSON.parse(JSON.stringify(d)) };
       lockChart(true);
-      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', cancel);
     }, true);
     p.el.addEventListener('touchmove', (e) => { if (drag) { e.preventDefault(); e.stopPropagation(); } }, { passive: false, capture: true });
     p.el.addEventListener('dblclick', () => {
