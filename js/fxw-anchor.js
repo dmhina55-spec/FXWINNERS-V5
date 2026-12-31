@@ -11,10 +11,27 @@
     const ts = chart.timeScale();
     let onResize = null;
 
-    // v4.2.0 returns x = 0 for a fractional index, which happens whenever an anchor
-    // time falls inside a candle (e.g. a 1m anchor shown on 1H). Use the containing candle.
+    // Lightweight Charts v4.2 can return an invalid coordinate for fractional
+    // logical indexes. Drawing anchors are timestamp-based and may legitimately
+    // land between bars (especially after a timeframe change). Interpolate the
+    // two neighbouring integer coordinates instead of flooring the anchor.
     const toX = ts.logicalToCoordinate.bind(ts);
-    ts.logicalToCoordinate = (i) => toX(Math.floor(i + 1e-6));
+    ts.logicalToCoordinate = (i) => {
+      if (!Number.isFinite(i)) return null;
+      const lower = Math.floor(i);
+      const fraction = i - lower;
+      const x1 = toX(lower);
+      if (fraction < 1e-8) return x1;
+      const x2 = toX(lower + 1);
+      if (Number.isFinite(x1) && Number.isFinite(x2)) {
+        return x1 + (x2 - x1) * fraction;
+      }
+      // At the loaded-history boundary, use whichever neighbouring coordinate
+      // is available; do not manufacture a distant screen position.
+      if (Number.isFinite(x1)) return x1;
+      if (Number.isFinite(x2)) return x2;
+      return null;
+    };
 
     const subscribeSize = ts.subscribeSizeChange.bind(ts);
     ts.subscribeSizeChange = (fn) => { onResize = fn; subscribeSize(fn); };
