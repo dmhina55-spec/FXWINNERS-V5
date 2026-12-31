@@ -939,3 +939,93 @@ select option {
     flex-basis: 100%;
   }
 }
+
+
+/* Light-theme surface audit: keep every floating chart surface in the
+   same palette as the page and canvas, including overlays created at runtime. */
+:root[data-theme="light"] #grid-wrap,
+:root[data-theme="light"] .pane,
+:root[data-theme="light"] .pane-chart-host,
+:root[data-theme="light"] .pane-draw-cv {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] #grid {
+  background: #d8e2ed;
+}
+:root[data-theme="light"] #dock {
+  background: linear-gradient(180deg, #f8fbff 0%, #eaf1f8 100%);
+  border-right-color: #d5dfeb;
+}
+:root[data-theme="light"] .dock-flyout {
+  background: rgba(255,255,255,.98);
+  border-color: #cbd5e1;
+  box-shadow: 0 18px 42px rgba(20,40,60,.16);
+}
+:root[data-theme="light"] .dock-flyout-head {
+  color: #526b83;
+  border-bottom-color: #dbe4ee;
+}
+:root[data-theme="light"] .dock-flyout-item {
+  color: #24364b;
+}
+:root[data-theme="light"] .dock-flyout-item:hover,
+:root[data-theme="light"] .dock-flyout-item.on {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+:root[data-theme="light"] #fav-bar,
+:root[data-theme="light"] #replay-bar,
+:root[data-theme="light"] #panel {
+  background: rgba(255,255,255,.97);
+  color: #24364b;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 28px rgba(20,40,60,.14);
+}
+:root[data-theme="light"] #fav-bar .fav-label {
+  color: #875600;
+}
+:root[data-theme="light"] .fav-icon-btn.on {
+  color: #ffffff;
+}
+:root[data-theme="light"] .pane-banner {
+  background: rgba(255,255,255,.96);
+  color: #24364b;
+  border-color: #cbd5e1;
+  box-shadow: 0 3px 12px rgba(20,40,60,.08);
+}
+:root[data-theme="light"] .pane-banner.warn {
+  color: #805500;
+  background: #fffaf0;
+  border-color: #e8c778;
+}
+:root[data-theme="light"] .pane-ohlc {
+  background: rgba(255,255,255,.92);
+  color: #24364b;
+  border: 1px solid #d5dfeb;
+}
+:root[data-theme="light"] #replay-bar .rp-tag {
+  background: #fff6db;
+  color: #805500;
+  border-color: #e8c778;
+}
+:root[data-theme="light"] #sel-bar {
+  background: #ffffff;
+  color: #24364b;
+  border-color: #cbd5e1;
+}
+:root[data-theme="light"] #sel-bar button,
+:root[data-theme="light"] #sel-bar select,
+:root[data-theme="light"] #sel-bar input {
+  background: #edf2f7;
+  color: #24364b;
+  border-color: #cbd5e1;
+}
+:root[data-theme="light"] #panel .panel-title,
+:root[data-theme="light"] #panel label,
+:root[data-theme="light"] #panel .rp-info {
+  color: #24364b;
+}
+:root[data-theme="light"] #panel .bt-table td {
+  color: #24364b;
+  border-color: #dbe4ee;
+}
