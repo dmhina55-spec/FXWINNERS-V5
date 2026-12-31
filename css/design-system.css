@@ -1277,3 +1277,94 @@ p {
   min-height:36px;
   padding:6px 9px;
 }
+
+
+/* ================= Website-wide Light Theme =================
+   Shared tokens are switched by the existing global data-theme setting.
+   Semantic up/down and warning colours intentionally remain distinct. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #f4f7fb;
+  --bg-base: #f4f7fb;
+  --bg-elevated: #edf2f7;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255,255,255,.92);
+  --bg-glass-strong: rgba(255,255,255,.98);
+
+  --neon: #2563eb;
+  --neon-bright: #3b82f6;
+  --neon-deep: #1d4ed8;
+  --neon-soft: rgba(37,99,235,.10);
+  --neon-dim: rgba(37,99,235,.06);
+  --neon-border: rgba(51,78,108,.22);
+  --neon-border-strong: rgba(37,99,235,.55);
+  --ice: var(--neon);
+  --ice-bright: var(--neon-bright);
+  --ice-soft: var(--neon-soft);
+  --line-subtle: rgba(51,78,108,.12);
+  --line-default: rgba(51,78,108,.22);
+  --line-strong: rgba(37,99,235,.48);
+
+  --txt-primary: #172638;
+  --txt-body: #24364b;
+  --txt-secondary: #334b63;
+  --txt-muted: #60758b;
+
+  --glow-card: 0 4px 18px rgba(20,40,60,.07), inset 0 0 0 1px rgba(51,78,108,.08);
+  --glow-card-hover: 0 8px 24px rgba(20,40,60,.12);
+  --glow-text: none;
+  --glow-text-strong: none;
+  --glow-btn: 0 3px 10px rgba(37,99,235,.16);
+  --glow-focus: 0 0 0 2px rgba(37,99,235,.22);
+  --shadow-card: var(--glow-card);
+  --shadow-pop: 0 18px 44px rgba(20,40,60,.16);
+}
+:root[data-theme="light"] html,
+:root[data-theme="light"] body {
+  background: var(--bg-void);
+  color: var(--txt-body);
+}
+:root[data-theme="light"] .site-header,
+:root[data-theme="light"] .site-header.scrolled {
+  background: rgba(255,255,255,.96);
+  border-bottom-color: var(--neon-border);
+  box-shadow: 0 6px 22px rgba(20,40,60,.08);
+}
+:root[data-theme="light"] .site-header .nav,
+:root[data-theme="light"] .site-header .theme-control {
+  color: var(--txt-body);
+}
+:root[data-theme="light"] .site-header .nav.on,
+:root[data-theme="light"] .site-header .nav:hover {
+  color: #1d4ed8;
+  background: rgba(37,99,235,.09);
+}
+:root[data-theme="light"] .site-header .btn,
+:root[data-theme="light"] .btn,
+:root[data-theme="light"] button,
+:root[data-theme="light"] select,
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea {
+  color: var(--txt-body);
+}
+:root[data-theme="light"] .page-shell,
+:root[data-theme="light"] .page,
+:root[data-theme="light"] main {
+  color: var(--txt-body);
+}
+:root[data-theme="light"] .hero-stage,
+:root[data-theme="light"] .feature-card,
+:root[data-theme="light"] .info-card,
+:root[data-theme="light"] .academy-card,
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .modal-content {
+  color: var(--txt-body);
+}
+:root[data-theme="light"] .fxw-3d-tagline,
+:root[data-theme="light"] .brand-sub {
+  color: var(--txt-muted);
+}
+:root[data-theme="light"] .scroll-laser {
+  box-shadow: none;
+}
