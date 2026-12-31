@@ -1368,3 +1368,51 @@ p {
 :root[data-theme="light"] .scroll-laser {
   box-shadow: none;
 }
+
+
+/* Final light-theme overrides for remaining fixed dark homepage surfaces. */
+:root[data-theme="light"] select option { background:#fff; color:#24364b; }
+:root[data-theme="light"] input:focus,
+:root[data-theme="light"] select:focus,
+:root[data-theme="light"] textarea:focus { color:#172638; }
+:root[data-theme="light"] .sticky-home-btn {
+  background:rgba(255,255,255,.96);
+  color:#1d4ed8;
+  border-color:#cbd5e1;
+  box-shadow:0 4px 14px rgba(20,40,60,.12);
+}
+:root[data-theme="light"] .tour-preview,
+:root[data-theme="light"] .tour-preview-image,
+:root[data-theme="light"] .full-art-frame,
+:root[data-theme="light"] .academy-logo-crest {
+  background:#f1f5f9;
+  border-color:#d4deea;
+}
+:root[data-theme="light"] .mini-chip { background:#eaf0f7; color:#334155; }
+:root[data-theme="light"] .mini-chip.active { background:#2563eb; color:#fff; }
+:root[data-theme="light"] #list button { color:#334155; background:#fff; border-color:#d4deea; }
+:root[data-theme="light"] #list button:hover { color:#1d4ed8; background:#e8f0ff; }
+:root[data-theme="light"] #list button.on { color:#fff; background:#2563eb; border-color:#1d4ed8; }
+:root[data-theme="light"] .academy-explain,
+:root[data-theme="light"] .discipline-stage,
+:root[data-theme="light"] .discipline-caption {
+  background:#fff;
+  color:#24364b;
+  border-color:#d4deea;
+}
+:root[data-theme="light"] .discipline-caption { border-top-color:#d4deea; }
+:root[data-theme="light"] #chart,
+:root[data-theme="light"] #live-chart-wrap,
+:root[data-theme="light"] #cv {
+  background:#fff;
+  border-color:#d4deea;
+}
+:root[data-theme="light"] .modal-backdrop { background:rgba(25,40,60,.28); }
+:root[data-theme="light"] .modal-card,
+:root[data-theme="light"] .layout-row {
+  background:#fff;
+  color:#24364b;
+  border-color:#d4deea;
+}
+:root[data-theme="light"] .tour-card:hover,
+:root[data-theme="light"] .tour-card:focus-visible { background:#fff; }
