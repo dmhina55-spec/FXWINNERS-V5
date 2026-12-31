@@ -187,9 +187,45 @@
   const provider = (sym) => (sym === 'CSV' ? 'csv' : 'offline');
   const cacheKey = (c) => ['bars_v3', provider(c.sym), c.sym, c.tf].join('|');
 
-  async function fetchBars(sym, tf, before, count) {
+  // Deterministic local OHLC data keeps Pro Charts usable offline and in replay.
+  // Timestamps are Unix seconds, matching Lightweight Charts and this app's bar model.
+  const SAMPLE_BASE = {
+    EURUSD: 1.0850, GBPUSD: 1.2700, USDJPY: 150.00, USDCHF: 0.8900,
+    AUDUSD: 0.6600, USDCAD: 1.3500, NZDUSD: 0.6100, GOLD: 2350.0,
+    SILVER: 28.0, 'US OIL': 78.0, 'S&P 500': 5200.0, NASDAQ: 18200.0,
+    US30: 39000.0, BITCOIN: 65000.0,
+  };
+  function samplePriceAt(sym, index) {
+    const base = SAMPLE_BASE[sym] || 100;
+    const seed = sym.split('').reduce((n, ch) => Math.imul(n ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
+    const wave = Math.sin(index / 17 + seed % 97) * 0.0018
+      + Math.sin(index / 43 + seed % 53) * 0.0011
+      + Math.sin(index / 6.7 + seed % 29) * 0.00035;
+    return base * (1 + wave);
+  }
+  async function fetchBars(sym, tf, before, count = 500) {
     if (sym === 'CSV') return before ? [] : csv;
-    return [];
+    const step = TF[tf]?.[1] || 900;
+    const end = before
+      ? Math.floor((before - 1) / step) * step
+      : Math.floor(Date.now() / 1000 / step) * step;
+    const total = Math.max(1, Math.min(2000, Number(count) || 500));
+    const start = end - (total - 1) * step;
+    const spread = (SAMPLE_BASE[sym] || 100) * 0.00022;
+    const bars = [];
+    for (let i = 0; i < total; i++) {
+      const t = start + i * step;
+      const index = Math.floor(t / step);
+      const open = samplePriceAt(sym, index - 1);
+      const close = samplePriceAt(sym, index);
+      const wick = spread * (0.55 + ((index * 17) % 13) / 20);
+      bars.push({
+        t, o: open, h: Math.max(open, close) + wick,
+        l: Math.max(0.00001, Math.min(open, close) - wick),
+        c: close, v: 100 + ((index * 37) % 900),
+      });
+    }
+    return bars;
   }
 
   function mergeBars(a, b) {
