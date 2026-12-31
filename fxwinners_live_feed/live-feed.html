@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FXWINNERS Live Feed</title>
+<link rel="icon" type="image/png" href="assets/fxwinners-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#CFEFFF;--blue:#00BFFF;--line:rgba(0,191,255,.3);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f7fb;--ink:#24364b;--blue:#2563eb;--line:rgba(51,78,108,.25);color-scheme:light}
+:root[data-theme="light"] header,:root[data-theme="light"] #tools{background:#fff}
+:root[data-theme="light"] button.on{background:#2563eb;color:#fff}
+.theme-select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 8px;font:inherit}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 13px Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header,#tools{display:flex;gap:6px;padding:8px;align-items:center;overflow-x:auto;flex-shrink:0;border-bottom:1px solid var(--line)}
+a.brand{font:700 17px 'Space Grotesk',sans-serif;color:var(--blue);text-decoration:none;margin-right:8px}
+button,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;font:inherit;white-space:nowrap;cursor:pointer}
+button.on{background:var(--blue);color:#000}
+:focus-visible{outline:2px solid #fff}
+#state{margin-left:auto;white-space:nowrap}
+main{flex:1;display:flex;min-height:0}
+#tools{flex-direction:column;align-items:stretch;border:0;border-right:1px solid var(--line)}
+#chart{flex:1;min-width:0;min-height:0}
+@media(max-width:640px){main{flex-direction:column}#tools{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">FXWINNERS</a>
+  <select id="sym" aria-label="Symbol"></select>
+  <span id="tfs"></span>
+  <span id="inds"></span>
+  <label>Theme <select id="global-theme" class="theme-select" aria-label="Website theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><span id="state" aria-live="polite">Connecting</span>
+</header>
+<main>
+  <nav id="tools" aria-label="Drawing tools"></nav>
+  <div id="chart"></div>
+</main>
+<script>
+(function(){const k='fxw_theme',r=document.documentElement;function apply(v){const t=v==='light'?'light':'dark';r.dataset.theme=t;const s=document.getElementById('global-theme');if(s)s.value=t;window.dispatchEvent(new CustomEvent('fxw-theme-change',{detail:{theme:t}}));}apply(localStorage.getItem(k));document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('global-theme');if(s){s.value=r.dataset.theme;s.addEventListener('change',()=>{localStorage.setItem(k,s.value);apply(s.value);});}});window.addEventListener('storage',e=>{if(e.key===k)apply(e.newValue);});})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/klinecharts@10.0.3/dist/umd/klinecharts.min.js"></script>
+<script src="js/feed-config.js"></script>
+<script src="js/icmarkets-feed.js"></script>
+<script src="js/trading-workspace.js"></script>
+</body>
+</html>

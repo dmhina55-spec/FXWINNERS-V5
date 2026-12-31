@@ -1,0 +1,435 @@
+/* ==========================================================================
+   FXWINNERS v3.1 — Intentional Motion, 3D Orbital Logo & Scroll Lightning
+   - Eliminates ALL idle twitching, shaking, pinching, and Ken Burns zooms.
+   - Preserves crisp scroll-triggered reveals (settle cleanly once visible).
+   - Premium bold-italic 3D FXWINNERS logo with orbital rings & axis spin.
+   - Controlled scroll-triggered lightning bolts & 120ms interaction flashes.
+   - Strictly excluded from live chart canvases & respects reduced-motion.
+   ========================================================================== */
+
+/* ---------------- Landing Hero Section ---------------- */
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 72px) 0 clamp(26px, 4vw, 48px);
+}
+
+@media (max-width: 900px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 0 24px;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy h1 {
+  margin: 14px 0 16px;
+}
+
+.hero-copy .accent-neon {
+  color: var(--neon-bright);
+  text-shadow: var(--glow-text-strong);
+}
+
+.hero-lead {
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: var(--txt-body);
+  max-width: 560px;
+  line-height: 1.6;
+  margin: 0 0 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---------------- PREMIUM 3D FXWINNERS LOGO (HEADER) ---------------- */
+.fxw-3d-nav {
+  perspective: 620px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fxw-3d-nav-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  display: inline-block;
+  color: #ffffff;
+  transform-style: preserve-3d;
+  text-shadow:
+    1px 1px 0 #0088cc,
+    2px 2px 0 #005588,
+    3px 3px 0 #003355,
+    0 0 14px rgba(0, 191, 255, 0.72);
+  animation: navLogoSpin 9s ease-in-out infinite;
+}
+
+.fxw-3d-nav-text .fx-part {
+  color: var(--neon-bright);
+}
+
+.fxw-3d-nav-text .win-part {
+  color: #ffffff;
+}
+
+@keyframes navLogoSpin {
+  0%, 100% { transform: rotateX(4deg) rotateY(-10deg); }
+  50% { transform: rotateX(-4deg) rotateY(10deg); }
+}
+
+/* ---------------- PREMIUM 3D ORBITAL LOGO (HERO CENTERPIECE) ---------------- */
+.fxw-3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 191, 255, 0.16) 0%, rgba(0, 191, 255, 0.04) 45%, transparent 72%);
+  border-radius: 50%;
+}
+
+.fxw-orbit-system {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* 3D orbital rings tilted on orthogonal axes */
+.fxw-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.fxw-orbit-ring.r1 {
+  width: 88%;
+  height: 88%;
+  border-top-color: var(--neon-bright);
+  border-bottom-color: rgba(0, 191, 255, 0.45);
+  box-shadow: 0 0 18px rgba(0, 191, 255, 0.42);
+  animation: orbitAxisOne var(--dur-logo-orbit) linear infinite;
+}
+
+.fxw-orbit-ring.r2 {
+  width: 76%;
+  height: 76%;
+  border-left-color: var(--neon);
+  border-right-color: rgba(77, 217, 255, 0.55);
+  box-shadow: 0 0 16px rgba(0, 191, 255, 0.35);
+  animation: orbitAxisTwo 14s linear infinite;
+}
+
+.fxw-orbit-ring.r3 {
+  width: 64%;
+  height: 64%;
+  border: 1px dashed rgba(77, 217, 255, 0.38);
+  animation: orbitAxisThree 18s linear infinite reverse;
+}
+
+.fxw-orbit-node {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px var(--neon-bright), 0 0 24px var(--neon);
+}
+
+@keyframes orbitAxisOne {
+  0% { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
+}
+
+@keyframes orbitAxisTwo {
+  0% { transform: rotateX(62deg) rotateY(-38deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-38deg) rotateZ(-360deg); }
+}
+
+@keyframes orbitAxisThree {
+  0% { transform: rotateX(18deg) rotateY(65deg) rotateZ(0deg); }
+  100% { transform: rotateX(18deg) rotateY(65deg) rotateZ(360deg); }
+}
+
+/* Layered 3D Extruded Bold-Italic Wordmark rotating playfully on an axis */
+.fxw-3d-spinner {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: logoCinematicSpin 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 22px;
+}
+
+@keyframes logoCinematicSpin {
+  0% { transform: rotateX(8deg) rotateY(-18deg) rotateZ(-1.5deg); }
+  25% { transform: rotateX(-5deg) rotateY(22deg) rotateZ(1.5deg); }
+  50% { transform: rotateX(10deg) rotateY(360deg) rotateZ(-1deg); }
+  75% { transform: rotateX(-6deg) rotateY(342deg) rotateZ(1.2deg); }
+  100% { transform: rotateX(8deg) rotateY(342deg) rotateZ(-1.5deg); }
+}
+
+.fxw-3d-wordmark {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(30px, 5vw, 52px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transform-style: preserve-3d;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.fxw-3d-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.fxw-3d-layer.front {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #4DD9FF 38%, #00BFFF 72%, #c9f2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateZ(14px);
+  filter: drop-shadow(0 0 18px rgba(0, 191, 255, 0.85));
+}
+
+.fxw-3d-layer.l1 { transform: translateZ(10px); color: #009fe3; }
+.fxw-3d-layer.l2 { transform: translateZ(6px); color: #0077b3; }
+.fxw-3d-layer.l3 { transform: translateZ(2px); color: #005180; }
+.fxw-3d-layer.l4 { transform: translateZ(-2px); color: #003556; }
+.fxw-3d-layer.l5 { transform: translateZ(-6px); color: #001f36; }
+
+.fxw-3d-tagline {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--neon-bright);
+  text-shadow: 0 0 10px rgba(0, 191, 255, 0.65);
+  transform: translateZ(12px);
+}
+
+/* Hover boost on the 3D centerpiece */
+.fxw-3d-stage:hover .fxw-3d-spinner {
+  animation-duration: 5.5s;
+}
+
+/* ---------------- TRADING Breakdown Frame (Academy — NO zoom!) ---------------- */
+.discipline-stage {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--neon-border);
+  box-shadow: var(--glow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.discipline-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  /* Zero Ken Burns zoom, zero cropping, sharp full quality */
+}
+
+.discipline-caption {
+  width: 100%;
+  padding: 12px 16px;
+  background: #020810;
+  border-top: 1px solid var(--neon-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--neon-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------------- Scroll-Triggered Lightning Overlay (controlled!) ---------------- */
+.scroll-lightning-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+.scroll-lightning-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(77, 217, 255, 0.16), transparent 65%);
+  opacity: 0;
+  z-index: 89;
+}
+
+.scroll-lightning-flash.pulse {
+  animation: boltFlash var(--dur-bolt) ease-out forwards;
+}
+
+.scroll-bolt-svg {
+  position: absolute;
+  width: 120px;
+  height: 220px;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--neon)) drop-shadow(0 0 16px var(--neon-bright));
+}
+
+.scroll-bolt-svg.left {
+  left: 14px;
+}
+
+.scroll-bolt-svg.right {
+  right: 14px;
+  transform: scaleX(-1);
+}
+
+.scroll-bolt-svg.fire {
+  animation: boltStrike var(--dur-bolt) ease-out forwards;
+}
+
+@keyframes boltFlash {
+  0% { opacity: 0.65; }
+  45% { opacity: 0.25; }
+  100% { opacity: 0; }
+}
+
+@keyframes boltStrike {
+  0% { opacity: 0; transform: translateY(-6px) scaleY(0.9); }
+  20% { opacity: 0.95; transform: translateY(0) scaleY(1); }
+  60% { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------------- Scroll-Triggered Section Reveals (Stable Once Visible!) ---------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-section) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--dur-section) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+[data-reveal="pop"] {
+  transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+[data-reveal].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Stagger helpers */
+[data-delay="1"] { transition-delay: 0.06s; }
+[data-delay="2"] { transition-delay: 0.12s; }
+[data-delay="3"] { transition-delay: 0.18s; }
+
+/* Academy pop-in for step explanation text */
+.pop-in {
+  animation: popExplain 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popExplain {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect reduced motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  .fxw-3d-nav-text,
+  .fxw-3d-spinner,
+  .fxw-orbit-ring,
+  .scroll-lightning-flash,
+  .scroll-bolt-svg,
+  .page.on,
+  .pop-in {
+    animation: none !important;
+  }
+  .scroll-lightning-layer,
+  .scroll-lightning-flash {
+    display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------- Fix: show Drawing Tools & Bar Replay graphics uncropped ---------------- */
+#tools .tour-preview-image,
+#replay .tour-preview-image {
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  align-self: center;
+}
+
+#tools .tour-preview-image img,
+#replay .tour-preview-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: none !important;
+}

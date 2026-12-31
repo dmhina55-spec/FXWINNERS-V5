@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>FXWINNERS Pro Chart Terminal</title>
+  <meta name="description" content="FXWINNERS Pro Chart Terminal built on Lightweight Charts with unified TradingView drawing tools, floating favourites bar, Bar Replay (1x–10x), IndexedDB saved chart layouts, and 17-metric paper trading backtester.">
+  <link rel="icon" type="image/svg+xml" href="assets/fxwinners-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:ital,wght@0,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pro.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Terminal Bar -->
+    <div class="topbar">
+      <a class="btn home-btn-top" href="index.html#home" title="Back to Homepage">⌂ Home</a>
+      <a class="brand-link" href="index.html#home" title="FXWINNERS Home">FXWINNERS</a>
+      <select id="sym" aria-label="Market"></select>
+      <span id="tfs"></span>
+      <button data-panel="tfp" title="Favorite Timeframes">TF ★</button>
+      <div class="sep"></div>
+      <button data-panel="toolp" title="All TradingView Drawing Tools">Tools ★</button>
+      <button data-panel="layouts" title="Saved Chart Layouts &amp; Multi-Chart Grid">Layouts</button>
+      <button data-panel="settings" title="Appearance and theme settings">Settings</button>
+      <button data-panel="chartsettings" title="Chart Settings" aria-label="Chart Settings">⚙ Chart Settings</button>
+      <button data-panel="ind" title="Indicators &amp; CSV Import">Indicators</button>
+      <button id="replay-btn" class="warn-btn" title="Historical Bar Replay &amp; Paper Backtester">Replay</button>
+      <button id="bt-btn" title="Backtest Performance Tracker">Backtest</button>
+      <button data-panel="sessions" title="Saved Candle Sessions">Sessions</button>
+      <div class="sep"></div>
+      <button id="fit" title="Reset Zoom">Reset</button>
+      <button id="full" title="Fullscreen">Full</button>
+      <span id="msg" aria-live="polite"></span>
+    </div>
+
+    <!-- Workspace: Left Drawing Dock + Chart Grid + Floating Top Favourites + Bottom Replay Bar -->
+    <div class="workspace">
+      <aside id="dock" aria-label="Drawing Tools Dock"></aside>
+      <div id="grid-wrap">
+        <!-- Floating Icon-Only Favourites Toolbar (stays accessible in fullscreen!) -->
+        <div id="fav-bar" role="toolbar" aria-label="Favourite drawing tools"></div>
+
+        <!-- Unified Lightweight Charts Grid -->
+        <div id="grid"></div>
+
+        <!-- Slim Bottom Bar Replay Control Panel (1x, 2x, 3x, 5x, 7x, 10x) -->
+        <div id="replay-bar" role="toolbar" aria-label="Historical Bar Replay Controls"></div>
+
+        <!-- Expandable Tools / Layouts / Indicators / Backtest / Sessions Drawer -->
+        <div id="panel" role="dialog" aria-label="Terminal panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/layouts-store.js"></script>
+  <script src="js/tv-tools.js"></script>
+  <script src="js/fxw-anchor.js"></script>
+  <script src="js/backtest-engine.js"></script>
+  <script src="js/pro-app.js"></script>
+</body>
+</html>
