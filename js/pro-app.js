@@ -244,6 +244,44 @@
     return p.bars.filter((x) => x.t + step <= rp.now);
   }
 
+  // Preserve the viewport by time, not by logical candle index. Logical indexes
+  // change whenever the timeframe changes, while timestamps remain meaningful.
+  function captureTimeRange(p) {
+    if (!p?.chart || p.bars.length < 2) return null;
+    const range = p.chart.timeScale().getVisibleLogicalRange();
+    if (!range) return null;
+    const timeAt = (logical) => {
+      const bars = p.bars, last = bars.length - 1;
+      if (logical <= 0) return bars[0].t + logical * (bars[1].t - bars[0].t);
+      if (logical >= last) return bars[last].t + (logical - last) * (bars[last].t - bars[last - 1].t);
+      const i = Math.floor(logical), f = logical - i;
+      return bars[i].t + (bars[i + 1].t - bars[i].t) * f;
+    };
+    return { fromTime: timeAt(range.from), toTime: timeAt(range.to) };
+  }
+
+  function logicalAtTime(bars, time) {
+    if (!bars.length) return 0;
+    const last = bars.length - 1;
+    if (time <= bars[0].t) return (time - bars[0].t) / Math.max(1, bars[1]?.t - bars[0].t || 1);
+    if (time >= bars[last].t) return last + (time - bars[last].t) / Math.max(1, bars[last].t - bars[last - 1]?.t || 1);
+    let lo = 0, hi = last;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (bars[mid].t <= time) lo = mid; else hi = mid - 1;
+    }
+    const span = bars[lo + 1].t - bars[lo].t;
+    return lo + (span > 0 ? (time - bars[lo].t) / span : 0);
+  }
+
+  function rangeForTimeRange(p, timeRange) {
+    if (!timeRange || !p.bars.length) return null;
+    return {
+      from: logicalAtTime(p.bars, timeRange.fromTime),
+      to: logicalAtTime(p.bars, timeRange.toTime)
+    };
+  }
+
   /* ---------- Lightweight Charts Creation & Synchronization ---------- */
   function destroyPaneChart(p) {
     if (p.tvMode) {
@@ -414,7 +452,7 @@
     renderOverlay(p);
   }
 
-  async function loadPane(p, pendingRange = null) {
+  async function loadPane(p, pendingRange = null, preserveTimeRange = null) {
     const id = ++p.run;
     p.bars = []; p.done = false; p.busy = true; p.polled = Date.now();
     setPaneBanner(p, 'Loading candles…', '');
@@ -428,7 +466,7 @@
       if (!p.bars.length) { setPaneBanner(p, 'Saved session not found on this device.', 'warn'); return; }
       ensureLWChart(p);
       setPaneBanner(p, '', '');
-      applySeriesData(p, pendingRange);
+      applySeriesData(p, pendingRange || rangeForTimeRange(p, preserveTimeRange));
       return;
     }
 
@@ -453,7 +491,7 @@
       setPaneBanner(p, e.message + (p.bars.length ? ' (showing cached candles)' : ''), 'warn');
     }
     p.busy = false;
-    applySeriesData(p, pendingRange);
+    applySeriesData(p, pendingRange || rangeForTimeRange(p, preserveTimeRange));
     await ensureDrawingHistory(p);
   }
 
@@ -1115,9 +1153,12 @@
       b.textContent = TF[k][0];
       b.className = active() && active().cfg.tf === k ? 'on' : '';
       b.onclick = () => {
-        delete active().cfg.session;
-        active().cfg.tf = k;
-        save(); tfbar(); loadPane(active());
+        const p = active();
+        const timeRange = captureTimeRange(p);
+        delete p.cfg.session;
+        p.cfg.tf = k;
+        save(); tfbar();
+        loadPane(p, null, timeRange);
       };
       el.append(b);
     });
